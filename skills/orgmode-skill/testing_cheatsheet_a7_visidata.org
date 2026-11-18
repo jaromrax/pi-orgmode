@@ -1,0 +1,45 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 (Brother 62mm-ish) variant of testing_cheatsheet.org. Single column, no title block.
+# Block titles are compact bold lines (NOT section headlines - those are too big with too much spacing).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{Visidata -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{8}{10}\selectfont
+
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Column assessment - type \& display}}\par\vskip-2mm
+\vskip -2mm
+| @@latex:\texttt{\textasciitilde}@@ | set type string                            |
+| ~#~                                | set type integer    ~g#~  all cols integer |
+| ~%~                                | set type float                             |
+| ~@~                                | set type date                              |
+| ~_~                                | show full width (expand column)            |
+| ~-~                                | hide column                                |
+| ~!~                                | pin as x-axis (plots / describe)           |
+| ~Shift-C~                          | col dialog                                 |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Select and operations}}\par\vskip-2mm
+\vskip -2mm
+| ~[~  | sort ascending                  |
+| ~]~  | sort descending                 |
+| ~s~  | select a row                    |
+| ~t~  | toggle selected row             |
+| ~u~  | unselect                        |
+| ~gu~ | unselect all                    |
+| @@latex:\texttt{z\textbar}@@ | select using python expression |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Import export}}\par\vskip-2mm
+\vskip -2mm
+| ~"~      | selection to a new sheet |
+| ~q~      | back to prev sheet       |
+| ~Ctrl-s~ | save to csv              |
+| ~Ctrl-r~ | reload                   |
+| ~.~      | plot x-y graph           |
+| ~3~ | .visidatarc user cmd ~--send_csv_to~ |
+#+LATEX: \par}

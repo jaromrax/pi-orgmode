@@ -1,0 +1,73 @@
+% Created 2026-11-18 Wed 15:26
+% Intended LaTeX compiler: pdflatex
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{minted}
+\usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,left=2mm,top=4mm,bottom=4mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\pagestyle{empty}
+\date{}
+\title{}
+\hypersetup{
+ pdfauthor={ojr},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 29.3 (Org mode 9.6.15)}, 
+ pdflang={English}}
+\begin{document}
+
+\noindent{\fontsize{12}{14}\selectfont\textbf{Podman -cheatsheet}}\vspace{1mm}
+{\fontsize{7}{9}\selectfont
+\vskip 1mm
+\noindent{\fontsize{10}{12}\selectfont\textbf{Build}}\par\vskip-2mm
+\vspace{-1mm}
+\begin{center}
+\begin{tabular}{l}
+\texttt{podman build -t \textless{}name\textgreater{} -f Containerfile .}\\[0pt]
+\end{tabular}
+\end{center}
+\vskip -3mm
+\vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Save}}\par\vskip-2mm
+\vspace{-1mm}
+\begin{center}
+\begin{tabular}{l}
+\texttt{podman image save \textless{}name\textgreater{}:latest \textbar{} xz -9 -T0 > ...}\\[0pt]
+\texttt{... > \textless{}name\textgreater{}.tar.xz}\\[0pt]
+\end{tabular}
+\end{center}
+\vskip -3mm
+\vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Run from fence (remote socket)}}\par\vskip-2mm
+\vspace{-1mm}
+\begin{center}
+\begin{tabular}{l}
+\texttt{systemctl -{}-{}user enable -{}-{}now podman.socket}\\[0pt]
+\texttt{podman -{}-{}remote info}\\[0pt]
+\texttt{export CONTAINER\_HOST=unix:///run/user/1000/...}\\[0pt]
+\texttt{...podman/podman.sock}\\[0pt]
+\texttt{podman -{}-{}remote run ...}\\[0pt]
+\end{tabular}
+\end{center}
+\vskip -3mm
+\vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Lists}}\par\vskip-2mm
+\vspace{-1mm}
+\begin{center}
+\begin{tabular}{l}
+\texttt{podman images}\\[0pt]
+\texttt{podman ps}\\[0pt]
+\texttt{podman ps -a}\\[0pt]
+\end{tabular}
+\end{center}
+\par}
+\end{document}

@@ -1,0 +1,58 @@
+#+TITLE: Visidata -cheatsheet
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+# A5 default. For A6 (Brother printer) replace the next line with:
+# #+LATEX_CLASS_OPTIONS: [a6paper,8pt]
+#+LATEX_CLASS_OPTIONS: [a5paper,8pt]
+# NOTE: plain article (built-in class, no init.el setup needed).
+# KOMA scrartcl/scrbook only if you add them to org-latex-classes (see template_a5a6_booklet.org).
+#+LATEX_HEADER: \usepackage[paper=a5paper,margin=8mm,top=4mm,bottom=8mm]{geometry}
+# For A6 replace the geometry line above with:
+# #+LATEX_HEADER: \usepackage[paper=a6paper,margin=6mm,top=3mm,bottom=6mm]{geometry}
+#+LATEX_HEADER: \usepackage{multicol}
+#+LATEX_HEADER: \setlength{\columnsep}{4mm}
+#+LATEX_HEADER: \usepackage{enumitem}
+#+LATEX_HEADER: \setlist[itemize]{nosep,leftmargin=4mm}
+#+LATEX_HEADER: \usepackage{xcolor}
+
+# v1: intentionally sparse - only user-verified block 1. No filler sections.
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \raggedcolumns
+#+LATEX: \begin{multicols}{2}
+* Column assessment - type & display
+
+| Key  | Reminder                         |
+|------+----------------------------------|
+| @@latex:\texttt{\textasciitilde}@@ | set type string |
+| ~#~  | set type integer                 |
+| ~%~  | set type float                   |
+| ~@~  | set type date                    |
+| ~g#~ | all columns to integer           |
+| ~_~  | show full width (expand column)  |
+| ~-~  | hide column                      |
+| ~!~  | pin as x-axis (plots / describe) |
+
+* Select and operations
+
+| Keys | Reminder                          |
+|------+-----------------------------------|
+| ~[~  | sort ascending                  |
+| ~]~  | sort descending                 |
+| ~s~  | select a row                      |
+| ~t~  | toggle selected row               |
+| ~u~  | unselect                          |
+| ~gu~ | unselect all                     |
+| @@latex:\texttt{z\textbar}@@ | select using python expression |
+
+* Import export
+
+| Keys     | Reminder                   |
+|----------+----------------------------|
+| ~"~      | selection to a new sheet   |
+| ~q~      | back to prev sheet         |
+| ~Ctrl-s~ | save to csv                |
+| ~Ctrl-r~ | reload                     |
+| ~.~      | plot x-y graph             |
+| ~3~      | .visidatarc user cmd ~--send_csv_to~ |
+#+LATEX: \end{multicols}

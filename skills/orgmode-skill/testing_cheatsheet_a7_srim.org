@@ -1,0 +1,54 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,left=2mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \setlength{\parindent}{0pt}
+#+LATEX_HEADER: \setlength{\tabcolsep}{0pt}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 SRIM cheatsheet - first approximation, few example commands from examples_srim.md.
+# Same format as testing_cheatsheet_a7_podman.org (single-column command tables).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{SRIM -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{7}{9}\selectfont
+\vskip 1mm
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{TRIM pass / stop}}\par\vskip-2mm
+\vspace{-1mm}
+| ~./srim_trim -i h1 -m Si -t 1mm -e 15 -n 100~       |
+| ~./srim_trim -i h1 -m mylar -t 100um -e 2 -n 100~   |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Layers / gas / isotope}}\par\vskip-2mm
+\vspace{-1mm}
+| ~./srim_trim -i h1 -m mylar,Si -t 10um,1mm -e 5.8 -n 100~ |
+| ~./srim_trim -i h1 -m mylar,air,mylar ...~                |
+| ~... -t 10um,100mm,10um -e 33 -n 100 ...~ |
+| ~... --pressure 50000 --kelvin 310~           |
+| ~./srim_trim -i h1 -m c13 -t 200um -e 3 -n 100~           |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Stopping tables}}\par\vskip-2mm
+\vspace{-1mm}
+| ~./srim_sr -i h1 -m Si~ |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Dirname}}\par\vskip-2mm
+\vspace{-1mm}
+| ~dir = proj,E,targ,thick,N,ang~      |
+| ~e.g. 20261112_142039_proj-h1_...~   |
+| ~..._E-010p750MeV_targ-Si_...~        |
+| ~..._thick-00500p00um_...~            |
+| ~..._N-00100_ang-00p0deg~             |
+\vskip -3mm
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Info}}\par\vskip-2mm
+\vspace{-1mm}
+| masses: nubase2016    |
+| stopping: SRIM-2008   |
+| each run creates timestamped subdir |
+| with inputs, outputs, params.txt    |
+#+LATEX: \par}
+
+# Left-align tables (org centers them by default -> narrow tables look indented).
+# Local Variables:
+# org-latex-tables-centered: nil
+# End:

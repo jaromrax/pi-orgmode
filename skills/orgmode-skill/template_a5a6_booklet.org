@@ -1,0 +1,66 @@
+# ========================== MINIBOOK for Brother QL
+#+LATEX_CLASS_OPTIONS: [a6paper,10pt,parskip=half, DIV=calc, BCOR=10mm, x11names]
+#+LATEX_CLASS: scrbook
+#        +LATEX_HEADER: \documentclass[]{scrbook}
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage{geometry}
+#+LATEX_HEADER: \usepackage[center,dvips,frame]{crop}
+
+#  +LATEX_HEADER: \usepackage{setspace}
+#  +LATEX_HEADER: \usepackage[none]{hyphenat}
+
+#+LATEX_HEADER: \geometry{ margin=27mm, bottom=10mm, top=10mm}
+# -------------------------margin=27mm, bottom=10mm, top=10mm FOR BROTHER
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage{lmodern, libertine}
+#
+#+LATEX_HEADER: \usepackage{amsmath, xcolor, tcolorbox, empheq}
+#+LATEX_HEADER: \usepackage[ilines]{scrlayer-scrpage}
+#+LATEX_HEADER: \setheadwidth[0pt]{textwithmarginpar}
+#+LATEX_HEADER: \usepackage{lipsum}
+#+LATEX_HEADER: %\input{slike_1} % TikZ pictures
+#+LATEX_HEADER: \clearscrheadfoot
+# +LATEX_HEADER: \ihead{\headmark}
+# +LATEX_HEADER: \ohead{\pagemark}
+#+LATEX_HEADER:
+#         +LATEX_HEADER: \setcounter{page}{3}
+#+LATEX_HEADER:
+#+LATEX_HEADER: \addtokomafont{pagenumber}{\bfseries\Large\color{LightBlue4}}
+#+LATEX_HEADER: \addtokomafont{pagehead}{\color{LightBlue4}}
+#+LATEX_HEADER:
+#+LATEX_HEADER: \renewcommand{\textit}[1]{\textcolor{LightBlue4}{\emph{#1}}}
+#+LATEX_HEADER: %\tcbuselibrary{skins,breakable}
+#+LATEX_HEADER: \tcbuselibrary{theorems}
+#+LATEX_HEADER: \tcbset{colback=blue!60!green!10!white,
+#+LATEX_HEADER:   colframe=LightBlue4!50!black, ams nodisplayskip}
+#+LATEX_HEADER:
+
+#+OPTIONS: num:nil toc:nil  # creator:nil author:nil date:nil tex:t tex:dvipng
+
+# (require 'ox-latex)~ before  ~addtolist~
+# ;; use scrbook here
+# (with-eval-after-load 'ox-latex
+#    (add-to-list 'org-latex-classes
+#                 '("scrbook"
+#                   "\\documentclass{scrbook}"
+#                   ("\\chapter{%s}" . "\\chapter*{%s}")
+#                   ("\\section{%s}" . "\\section*{%s}")
+#                   ("\\subsection{%s}" . "\\subsection*{%s}")
+#                   ("\\subsubsection{%s}" . "\\subsubsection*{%s}"))))
+# --------------------------------------------------------------------- HELP
+
+#     \chapter{ONE}
+* Mini-book
+
+  Uses =scrbook=; makes small page format; small font;  is it for BrotherPrinter size?
+
+*** howto install libertine etc.
+\footnotesize \hspace{-10mm}
+- apt install texlive-fonts-extra && mkdir -p ${HOME}/texmf/dist ${HOME}/texmf/tex/latex
+- cd ${HOME}/texmf/dist && wget https://mirrors.ctan.org/macros/latex/contrib/koma-script.zip && wget https://mirrors.ctan.org/fonts/libertine.zip
+#  - OR wget https://mirrors.ctan.org/install/fonts/libertine.tds.zip
+#  - OR unzip libertine.tds.zip -d ~/texmf
+- cd ../tex/latex && unzip ../../dist/koma-script.zip && unzip ../../dist/libertine.zip
+- texhash ~/texmf   (should make latex aware of the existence I think)
+- /scrbook part in .emacs init is needed/
+  # \lipsum[1-1]
