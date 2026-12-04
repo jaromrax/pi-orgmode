@@ -35,4 +35,4 @@ We think that three new types of runner can handle all cases:
 | ~tg_mq2infl.conf~      | common 4 all            |
 \vspace{-3mm}
 \vspace{+3mm}
-**ALL IN gitlab/telegrafd.git**
+**ALL IN gitlab.com/ja/telegrafd**
