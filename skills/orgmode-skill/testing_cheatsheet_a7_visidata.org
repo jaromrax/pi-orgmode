@@ -15,14 +15,14 @@
 
 #+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Column assessment - type \& display}}\par\vskip-2mm
 \vskip -2mm
-| @@latex:\texttt{\textasciitilde}@@ | set type string                            |
-| ~#~                                | set type integer    ~g#~  all cols integer |
-| ~%~                                | set type float                             |
-| ~@~                                | set type date                              |
-| ~_~                                | show full width (expand column)            |
-| ~-~                                | hide column                                |
-| ~!~                                | pin as x-axis (plots / describe)           |
-| ~Shift-C~                          | col dialog                                 |
+| @@latex:\texttt{\textasciitilde}@@ | set type string                    |
+| ~#~                                | set type integer                   |
+| ~%~                                | set type float                     |
+| ~@~                                | set type date                      |
+| ~_~                                | show full width (expand column)    |
+| ~-~                                | hide column                        |
+| ~!~                                | pin as x-axis (plots / describe)   |
+| ~Shift-C~                          | col dialog  ~g#~  all cols integer |
 \vskip -3mm
 #+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Select and operations}}\par\vskip-2mm
 \vskip -2mm
@@ -41,5 +41,5 @@
 | ~Ctrl-s~ | save to csv              |
 | ~Ctrl-r~ | reload                   |
 | ~.~      | plot x-y graph           |
-| ~3~ | .visidatarc user cmd ~--send_csv_to~ |
+| ~3~ | .visidatarc user cmd ~--send_csv_to=~ |
 #+LATEX: \par}

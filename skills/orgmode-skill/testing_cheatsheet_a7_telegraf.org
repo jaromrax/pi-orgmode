@@ -1,0 +1,38 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 (Brother 62mm-ish) variant of testing_cheatsheet.org. Single column, no title block.
+# Block titles are compact bold lines (NOT section headlines - those are too big with too much spacing).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{Telegraf -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{8}{10}\selectfont
+
+\vspace{3mm}
+
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Version 1}}\par\vskip-2mm
+\vspace{-3mm}
+| ~telegrf~ | in myservice/ ... checks no systemctl |
+|           | ~~/.config/influxdb/totalconfig.conf~ |
+| ~crudini~ | per PC INI creds: ~tlgf_HOST.conf~ |
+|           | influx  mqqt / local localnet[2] public |
+| runs    |   ~telegraf --config tlgf_HOST.conf~ |
+\vspace{-3mm}
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Version 2 to test}}\par\vskip-2mm
+\vspace{2mm}
+We think that three new types of runner can handle all cases:
+\vspace{-3mm}
+| ~tg_runner~            | lib for the 3           |
+| ~tg_mq2mq_runner.sh~   |                         |
+| ~tg_mq2infl_runner.sh~ | tgf_<host>_mq2infl.conf |
+| ~tg_health_runner.sh~  | tgf_<host>_health.conf  |
+| ~...mq2infl~           | saves 2 influx          |
+| ~tg_mq2infl.conf~      | common 4 all            |
+\vspace{-3mm}
+\vspace{+3mm}
+**ALL IN gitlab/telegrafd.git**

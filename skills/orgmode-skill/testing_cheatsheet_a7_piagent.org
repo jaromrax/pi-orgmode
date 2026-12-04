@@ -1,0 +1,43 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 (Brother 62mm-ish) variant of testing_cheatsheet.org. Single column, no title block.
+# Block titles are compact bold lines (NOT section headlines - those are too big with too much spacing).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{PI agent -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{8}{10}\selectfont
+\vspace{2mm}
+
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Core slash cmds ++}}\par\vskip-2mm
+\vspace{-1mm}
+| ~/login~         | Connect to LLM prov.   |
+| ~/scoped-models~ | ~Ctrl-S~ to save       |
+| ~/model~         | ~Ctrl-S~ set default   |
+| ~/resume~        |                        |
+| ~/compact~       | c. context             |
+| ~/reload~        | reload extensions      |
+| ~/agents~        | ~EXT~ def. cron agents |
+| ~/thinking~      | ~EXT~ set level        |
+| ~/hotkeys~       | help                   |
+| ~/quit~          | quit                   |
+| ~ENTER~          | immediate prompt       |
+| ~Alt-ENTER~      | queue next prompt      |
+| ~@~              | point to a file        |
+| ~!cmd~           | bash cmd               |
+| ~!!cmd~          | bash cmd invisible to Ag. |
+\vspace{-3mm}
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{Extensions and scritps}}\par\vskip-2mm
+\vspace{-1mm}
+| ~memory~   | defined to save to the local dir    |
+|            | - and not to load  stuff             |
+| ~piconfig~ | standalone script - called in .zshrc |
+|            | - carried in 00_central              |
+| ~fence~    | use to restrict disc access          |
+|            | - tune ~.fence.jsonc~                |
+\vspace{-3mm}

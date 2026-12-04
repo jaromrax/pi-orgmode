@@ -1,0 +1,49 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 (Brother 62mm-ish) variant of testing_cheatsheet.org. Single column, no title block.
+# Block titles are compact bold lines (NOT section headlines - those are too big with too much spacing).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{Napari th3 server -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{8}{10}\selectfont
+
+\vspace{3mm}
+SERVER:
+\vspace{-2mm}
+#+begin_src bash
+napari-th3-server
+ --static ~/podmans/actar/root/si0_pads.csv
+#+end_src
+
+EXAMPLE:
+\vspace{-2mm}
+#+begin_src bash
+vd ../TrackOutput/Out/output_277.csv
+  --send_csv_to='napari-th3-send
+  --file ~/podmans/actar/TrackOutput/Out/th3_277-277.root
+  --points ~/podmans/actar/TrackOutput/Out/th3_points_277-277.root
+  --csv-stdin -q'
+#+end_src
+
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Principle}}\par\vskip-2mm
+\vspace{-3mm}
+| ~th3-server~ | can load static geometry in csv      |
+|              | - waits on port 5558                 |
+| ~th3-send~   | has a file with th3 histos ~XYZ_<n>~ |
+|              | - optionaly with th3 tracks          |
+|              | - ~TRACK_<n>~                        |
+|              | -and a tree with points              |
+|              | - containing  ~id x y z~             |
+|              | - receives csv on stdin              |
+\vspace{-3mm}
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{visidata integration}}\par\vskip-2mm
+\vspace{-1mm}
+| ~.visidatarc~ | defines ~--send_csv_to=~ |
+|               | - option under key ~3~   |
+\vspace{-3mm}
