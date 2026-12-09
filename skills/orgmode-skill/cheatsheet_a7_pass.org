@@ -22,9 +22,10 @@
 |-----------------+--------------------------|
 | ~pass~          | Show the tree            |
 |-----------------+--------------------------|
-| ~show~          | Show the tree of secrets |
-| ~insert~        | insert a new             |
-| ~rm~            | remove                   |
+| ~pass show~   | Show the tree of secrets |
+| ~pass insert~   | insert a new             |
+| ~-m~            | multiline                |
+| ~pass rm~       | remove                   |
 |-----------------+--------------------------|
 | ~pass a/b~      | show the secret          |
 | ~pass -c a/b~   | copy secret to clipb     |
