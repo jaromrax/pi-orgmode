@@ -36,3 +36,10 @@ We think that three new types of runner can handle all cases:
 \vspace{-3mm}
 \vspace{+3mm}
 **ALL IN gitlab.com/ja/telegrafd**
+\vspace{+3mm}
+**VictoriaMetrics**
+
+mkdir vm-quick-start && cd vm-quick-start
+
+wget https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.158.0/victoria-metrics-linux-amd64-v1.158.0.tar.gz
+tar xzf victoria-metrics-linux-amd64-v1.158.0.tar.gz
