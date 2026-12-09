@@ -1,0 +1,36 @@
+#+OPTIONS: toc:nil num:nil author:nil date:nil _:nil ^:nil tex:t
+#+LATEX_CLASS: article
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage[czech]{babel}
+#+LATEX_CLASS_OPTIONS: [10pt]
+# NOTE: article knows ONLY 10pt/11pt/12pt - 8pt as a class option is silently ignored (stays 10pt).
+# Sub-10pt sizes come from explicit \fontsize{<size>}{<skip}}\selectfont commands below.
+#+LATEX_HEADER: \usepackage[paperwidth=74mm,paperheight=105mm,margin=4mm,top=4mm,bottom=4mm]{geometry}
+#+LATEX_HEADER: \pagestyle{empty}
+
+# A7 (Brother 62mm-ish) variant of testing_cheatsheet.org. Single column, no title block.
+# Block titles are compact bold lines (NOT section headlines - those are too big with too much spacing).
+# PDF/LaTeX export is the user's job.
+
+#+LATEX: \noindent{\fontsize{12}{14}\selectfont\textbf{TelegrafPPR Tubes -cheatsheet}}\vspace{1mm}
+#+LATEX: {\fontsize{8}{10}\selectfont
+
+\vspace{3mm}
+
+#+LATEX: \noindent{\fontsize{10}{12}\selectfont\textbf{Hloubky}}\par\vskip-2mm
+\vspace{3mm}
+| ~16mm~ | 13mm - 1mm na shrnuti |
+|        | .                     |
+| ~20mm~ | 14mm - 1mm na shrnuti |
+|        |                       |
+\vspace{-3mm}
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{časy}}\par\vskip-2mm
+# \vspace{2mm}
+\vspace{-3mm}
+|        | nahrev | prestav | fix | Tot  |
+| ~16mm~ | 5s     | 4s      | 6s  | 2min |
+| ~20mm~ | 5s     | 4s      | 6s  | 2min |
+| ~25mm~ | 7s     | 4s      | 10s | 2min |
+\vspace{-3mm}
+\vspace{+3mm}
