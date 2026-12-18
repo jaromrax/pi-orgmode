@@ -41,3 +41,7 @@
 | ~fence~    | use to restrict disc access          |
 |            | - tune ~.fence.jsonc~                |
 \vspace{-3mm}
+#+LATEX: \vspace{1mm}\noindent{\fontsize{10}{12}\selectfont\textbf{CLI commands}}\par\vskip-2mm
+\vspace{-1mm}
+| ~pi --list-models mercury~ | see the model |
+\vspace{-3mm}
